@@ -1,0 +1,411 @@
+Here's an enhanced, production-quality prompt for generating an AI Travel Planner specifically for **Milwaukee**.
+
+---
+
+# Prompt: AI Travel Planner for Milwaukee
+
+Create a modern, intelligent AI-powered Travel Planner that helps users discover and plan the perfect trip around **Milwaukee, Wisconsin**. The application should function like a premium travel assistant rather than a simple itinerary generator.
+
+The AI should generate personalized travel itineraries by combining **tourist attractions, hotels, cafés, restaurants, parks, museums, nightlife, shopping destinations, and local hidden gems** into an optimized travel schedule.
+
+## Core Features
+
+### 🤖 AI Trip Planning
+
+The AI should ask users:
+
+* Number of travel days
+* Budget
+
+  * Budget
+  * Moderate
+  * Luxury
+* Number of travelers
+* Solo / Couple / Family / Friends
+* Interests
+
+  * History
+  * Museums
+  * Food
+  * Coffee
+  * Nature
+  * Photography
+  * Adventure
+  * Architecture
+  * Shopping
+  * Nightlife
+  * Sports
+  * Art
+* Preferred transportation
+
+  * Walking
+  * Car
+  * Public Transit
+  * Bike
+* Preferred hotel rating
+* Food preferences
+* Accessibility requirements
+* Desired pace
+
+  * Relaxed
+  * Balanced
+  * Packed
+
+---
+
+## AI Planning Intelligence
+
+The AI should intelligently:
+
+* Optimize routes to reduce travel time
+* Group nearby attractions together
+* Recommend the best visiting times
+* Avoid unnecessary backtracking
+* Suggest indoor alternatives if weather changes
+* Balance sightseeing with rest breaks
+* Recommend coffee breaks naturally throughout the day
+* Include lunch and dinner suggestions
+* Recommend evening activities
+* Suggest scenic routes
+* Prioritize highly-rated locations
+
+---
+
+# Milwaukee Places Database
+
+The planner should recommend locations from categories including:
+
+## 🏨 Hotels
+
+* Luxury Hotels
+* Boutique Hotels
+* Budget Hotels
+* Family Hotels
+* Downtown Hotels
+* Lakefront Hotels
+
+Include:
+
+* Rating
+* Price Range
+* Amenities
+* Distance from attractions
+* Images
+* Booking links
+
+---
+
+## ☕ Cafés
+
+Examples:
+
+* Specialty Coffee Shops
+* Local Cafés
+* Bakeries
+* Breakfast Spots
+* Dessert Cafés
+
+Include:
+
+* Opening hours
+* Signature drinks
+* Ratings
+* Best time to visit
+* Photos
+
+---
+
+## 🍽 Restaurants
+
+Categories:
+
+* American
+* Italian
+* Mexican
+* Asian
+* Seafood
+* Vegan
+* Fine Dining
+* Street Food
+* Breweries
+* Rooftop Dining
+
+Include:
+
+* Price
+* Popular dishes
+* Ratings
+* Reservation availability
+
+---
+
+## 📍 Tourist Attractions
+
+Include:
+
+* Museums
+* Parks
+* Beaches
+* Historic Sites
+* Art Galleries
+* Observation Decks
+* Shopping Centers
+* Riverwalk
+* Entertainment Venues
+* Sports Venues
+* Botanical Gardens
+* Hidden Gems
+
+Each attraction should contain:
+
+* Description
+* Entry fee
+* Visit duration
+* Best visiting time
+* Family-friendly score
+* Accessibility information
+* Nearby cafés
+* Nearby restaurants
+* Nearby hotels
+
+---
+
+# AI Generated Daily Itinerary
+
+Generate a beautiful timeline.
+
+Example:
+
+## Day 1
+
+8:00 AM
+
+Breakfast at local café
+
+↓
+
+9:30 AM
+
+Visit first attraction
+
+↓
+
+11:30 AM
+
+Museum
+
+↓
+
+1:00 PM
+
+Lunch
+
+↓
+
+3:00 PM
+
+Park
+
+↓
+
+5:00 PM
+
+Coffee Break
+
+↓
+
+6:30 PM
+
+Shopping
+
+↓
+
+8:00 PM
+
+Dinner
+
+↓
+
+9:30 PM
+
+Night Walk
+
+Each activity should include:
+
+* Estimated duration
+* Travel time
+* Distance
+* Maps button
+* Weather suitability
+
+---
+
+# Smart AI Recommendations
+
+The AI should also recommend:
+
+* Best sunrise spots
+* Best sunset spots
+* Instagram-worthy places
+* Family-friendly locations
+* Kid-friendly activities
+* Rainy-day alternatives
+* Free attractions
+* Premium experiences
+* Local hidden gems
+* Seasonal attractions
+* Festivals happening during travel
+* Local events
+* Sports events
+* Food festivals
+
+---
+
+# Interactive Map
+
+Include an interactive city map showing:
+
+* Current location
+* Tourist attractions
+* Hotels
+* Restaurants
+* Cafés
+* Walking routes
+* Driving routes
+* Public transit routes
+* Route optimization
+
+---
+
+# Budget Estimator
+
+Automatically calculate:
+
+Hotel Cost
+
+*
+
+Food Cost
+
+*
+
+Transport Cost
+
+*
+
+Entry Fees
+
+*
+
+Shopping Budget
+
+=
+
+Total Estimated Budget
+
+Provide:
+
+* Minimum Budget
+* Average Budget
+* Luxury Budget
+
+---
+
+# AI Travel Assistant
+
+Allow users to ask questions such as:
+
+> Where should I eat nearby?
+
+> Find me the best coffee shop within walking distance.
+
+> Rearrange today's itinerary because it's raining.
+
+> Replace the museum with outdoor activities.
+
+> Add a brewery visit tonight.
+
+> Find family-friendly attractions.
+
+> Reduce today's walking distance.
+
+The AI should regenerate the itinerary instantly.
+
+---
+
+# Real-Time Features
+
+Use live APIs to provide:
+
+* Weather forecasts
+* Hotel availability
+* Restaurant opening hours
+* Google Maps directions
+* Live traffic
+* Public transit schedules
+* Event calendars
+* Attraction wait times (if available)
+* Booking availability
+
+---
+
+# UI/UX Design
+
+Create a premium SaaS-style interface with:
+
+* Modern glassmorphism design
+* Smooth Framer Motion animations
+* Scroll reveal effects
+* Interactive cards
+* Floating AI assistant
+* Beautiful gradients
+* Responsive mobile-first layout
+* Dark and light modes
+* Elegant typography
+* Interactive timeline
+* Animated maps
+* Hover effects
+* Skeleton loading states
+* Toast notifications
+
+---
+
+# Technology Stack
+
+* React 19
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* Shadcn/UI
+* Google Maps API
+* OpenStreetMap fallback
+* OpenAI/Gemini API for itinerary generation
+* Weather API
+* Places API (Google Places or Yelp)
+* Supabase/Firebase for user data
+* Zustand for state management
+
+---
+
+# Expected AI Output
+
+The planner should generate a complete, optimized itinerary including:
+
+* Personalized day-by-day schedule
+* Hotel recommendations
+* Café suggestions
+* Restaurant recommendations
+* Tourist attractions
+* Interactive map routes
+* Estimated travel times
+* Cost breakdown
+* Packing recommendations based on weather
+* Local travel tips
+* Safety advice
+* Alternative plans for weather changes
+* Shareable itinerary
+* Export to PDF
+* Save trip functionality
+
+The overall experience should feel like having a **personal AI concierge**—similar in quality to **Google Travel**, **Tripadvisor**, and **Expedia**, but enhanced with conversational AI that dynamically adjusts plans based on user preferences, live conditions, and real-time travel data.

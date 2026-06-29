@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Milwaukee Travel Planner"
+version = "1.0.0"
+id = "artifacts/milwaukee-planner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23577
+
+[services.development]
+run = "pnpm --filter @workspace/milwaukee-planner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/milwaukee-planner", "run", "build" ]
+publicDir = "artifacts/milwaukee-planner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23577"
+BASE_PATH = "/"
