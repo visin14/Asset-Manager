@@ -3,13 +3,19 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Milwaukee AI Travel Planner API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: trips
+    description: Trip planning operations
+  - name: itinerary
+    description: AI itinerary generation
+  - name: places
+    description: Milwaukee places database
 paths:
   /healthz:
     get:
@@ -24,6 +30,146 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /trips:
+    get:
+      operationId: listTrips
+      tags: [trips]
+      summary: List saved trips
+      responses:
+        "200":
+          description: List of trips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trip"
+    post:
+      operationId: createTrip
+      tags: [trips]
+      summary: Create a new trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripInput"
+      responses:
+        "201":
+          description: Created trip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trip"
+
+  /trips/{id}:
+    get:
+      operationId: getTrip
+      tags: [trips]
+      summary: Get a trip with its itinerary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Trip with itinerary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripWithItinerary"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteTrip
+      tags: [trips]
+      summary: Delete a trip
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /itinerary/generate:
+    post:
+      operationId: generateItinerary
+      tags: [itinerary]
+      summary: Generate AI itinerary for a trip (SSE stream)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItineraryRequest"
+      responses:
+        "200":
+          description: SSE stream of itinerary generation
+          content:
+            text/event-stream: {}
+
+  /itinerary/chat:
+    post:
+      operationId: chatWithPlanner
+      tags: [itinerary]
+      summary: Chat with AI to modify itinerary (SSE stream)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlannerChatInput"
+      responses:
+        "200":
+          description: SSE stream of AI response
+          content:
+            text/event-stream: {}
+
+  /places:
+    get:
+      operationId: listPlaces
+      tags: [places]
+      summary: List Milwaukee places
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of places
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Place"
+
+  /places/featured:
+    get:
+      operationId: getFeaturedPlaces
+      tags: [places]
+      summary: Get featured/highlighted Milwaukee places by category
+      responses:
+        "200":
+          description: Featured places grouped by category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeaturedPlaces"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +180,228 @@ components:
       required:
         - status
 
+    Trip:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        days:
+          type: integer
+        budget:
+          type: string
+        travelers:
+          type: integer
+        groupType:
+          type: string
+        interests:
+          type: array
+          items:
+            type: string
+        transportation:
+          type: string
+        pace:
+          type: string
+        foodPreferences:
+          type: ["string", "null"]
+        accessibility:
+          type: ["string", "null"]
+        hotelRating:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - days
+        - budget
+        - travelers
+        - groupType
+        - interests
+        - transportation
+        - pace
+        - createdAt
+
+    TripInput:
+      type: object
+      properties:
+        name:
+          type: string
+        days:
+          type: integer
+          minimum: 1
+          maximum: 14
+        budget:
+          type: string
+          enum: [budget, moderate, luxury]
+        travelers:
+          type: integer
+          minimum: 1
+        groupType:
+          type: string
+          enum: [solo, couple, family, friends]
+        interests:
+          type: array
+          items:
+            type: string
+        transportation:
+          type: string
+          enum: [walking, car, transit, bike]
+        pace:
+          type: string
+          enum: [relaxed, balanced, packed]
+        foodPreferences:
+          type: string
+        accessibility:
+          type: string
+        hotelRating:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+        - name
+        - days
+        - budget
+        - travelers
+        - groupType
+        - interests
+        - transportation
+        - pace
+
+    TripWithItinerary:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        days:
+          type: integer
+        budget:
+          type: string
+        travelers:
+          type: integer
+        groupType:
+          type: string
+        interests:
+          type: array
+          items:
+            type: string
+        transportation:
+          type: string
+        pace:
+          type: string
+        foodPreferences:
+          type: ["string", "null"]
+        accessibility:
+          type: ["string", "null"]
+        hotelRating:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        itinerary:
+          type: ["string", "null"]
+      required:
+        - id
+        - name
+        - days
+        - budget
+        - travelers
+        - groupType
+        - interests
+        - transportation
+        - pace
+        - createdAt
+
+    ItineraryRequest:
+      type: object
+      properties:
+        tripId:
+          type: integer
+      required:
+        - tripId
+
+    PlannerChatInput:
+      type: object
+      properties:
+        tripId:
+          type: integer
+        message:
+          type: string
+        currentItinerary:
+          type: string
+      required:
+        - tripId
+        - message
+        - currentItinerary
+
+    Place:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: ["string", "null"]
+        description:
+          type: string
+        address:
+          type: string
+        rating:
+          type: ["number", "null"]
+        priceRange:
+          type: ["string", "null"]
+        hours:
+          type: ["string", "null"]
+        entryFee:
+          type: ["string", "null"]
+        visitDuration:
+          type: ["string", "null"]
+        familyFriendly:
+          type: ["boolean", "null"]
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - name
+        - category
+        - description
+        - address
+        - tags
+
+    FeaturedPlaces:
+      type: object
+      properties:
+        hotels:
+          type: array
+          items:
+            $ref: "#/components/schemas/Place"
+        restaurants:
+          type: array
+          items:
+            $ref: "#/components/schemas/Place"
+        attractions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Place"
+        cafes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Place"
+      required:
+        - hotels
+        - restaurants
+        - attractions
+        - cafes

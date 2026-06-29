@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "N8r71DiqXMsUaJQ4LK2BX"
+uri = "file://artifacts/milwaukee-planner/public/hero-milwaukee.png"
+type = "image"
+title = "Milwaukee skyline at dusk"
