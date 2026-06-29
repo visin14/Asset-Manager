@@ -152,11 +152,11 @@ def create_trip(body: CreateTripBody):
         """INSERT INTO trips
            (name, days, budget, travelers, group_type, interests, transportation, pace,
             food_preferences, accessibility, hotel_rating)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+           VALUES (%s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s)
            RETURNING *""",
         (
             body.name, body.days, body.budget, body.travelers,
-            body.groupType, body.interests, body.transportation, body.pace,
+            body.groupType, json.dumps(body.interests), body.transportation, body.pace,
             body.foodPreferences, body.accessibility, body.hotelRating,
         ),
     )

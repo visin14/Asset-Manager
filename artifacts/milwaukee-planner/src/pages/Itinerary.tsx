@@ -138,8 +138,9 @@ export default function Itinerary() {
             try {
               const data = JSON.parse(line.replace("data: ", ""));
               
-              if (data.message) {
-                aiResponse += data.message;
+              if (data.content) {
+                aiResponse += data.content;
+                newItinerary += data.content;
                 setChatMessages(prev => {
                   const newMsgs = [...prev];
                   newMsgs[newMsgs.length - 1].content = aiResponse;
@@ -147,8 +148,7 @@ export default function Itinerary() {
                 });
               }
               
-              if (data.itinerary) {
-                newItinerary += data.itinerary;
+              if (data.done && newItinerary.includes("##") && newItinerary.length > 500) {
                 setItinerary(newItinerary);
               }
               
