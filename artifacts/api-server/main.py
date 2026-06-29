@@ -227,24 +227,21 @@ FORMAT RULES:
 - Do NOT use emojis in the output"""
 
 
-async def stream_gemini(system_prompt: str, user_message: str) -> AsyncIterator[str]:
-    loop = asyncio.get_event_loop()
+async def call_gemini(system_prompt: str, user_message: str) -> str:
+    loop = asyncio.get_running_loop()
 
-    def run_stream():
-        return list(gemini_client.models.generate_content_stream(
+    def run_sync():
+        response = gemini_client.models.generate_content(
             model="gemini-2.5-flash",
             contents=user_message,
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 max_output_tokens=8192,
             ),
-        ))
+        )
+        return response.text or ""
 
-    chunks = await loop.run_in_executor(None, run_stream)
-    for chunk in chunks:
-        text = chunk.text
-        if text:
-            yield text
+    return await loop.run_in_executor(None, run_sync)
 
 
 # ── Itinerary routes ─────────────────────────────────────────────────────────
