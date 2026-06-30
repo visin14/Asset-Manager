@@ -1,20 +1,5 @@
 import { Link, useLocation } from "wouter";
 
-function DiamondLogo() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 2L34 18L18 34L2 18Z" fill="none"/>
-      {/* Top segment - red */}
-      <path d="M18 2L34 18L18 18Z" fill="#E8192C"/>
-      {/* Left segment - deep purple */}
-      <path d="M18 2L18 18L2 18Z" fill="#2D1B8B"/>
-      {/* Bottom-right segment - orange/gold */}
-      <path d="M34 18L18 34L18 18Z" fill="#F5A623"/>
-      {/* Bottom-left segment - teal */}
-      <path d="M18 18L18 34L2 18Z" fill="#17A2B8"/>
-    </svg>
-  );
-}
 
 export function Navbar() {
   const [location] = useLocation();
@@ -30,9 +15,9 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <div className="container mx-auto flex h-16 items-center px-6">
         <Link href="/" className="mr-10 flex items-center gap-2.5 group">
-          <DiamondLogo />
+          <img src="/mke-logo.png" alt="Milwaukee Guide logo" className="h-9 w-9 object-contain" />
           <span className="font-sans text-xl font-bold tracking-tight text-accent underline decoration-2 underline-offset-2">
-            MKE Guide
+            Milwaukee Guide
           </span>
         </Link>
 
